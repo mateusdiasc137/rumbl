@@ -1,0 +1,25 @@
+<Layouts.app flash={@flash}>
+
+<h1>Detalhes do usuário</h1>
+
+<div>
+  <p>
+    <strong>ID:</strong>
+    <%= @user.id %>
+  </p>
+
+  <p>
+    <strong>Nome:</strong>
+    <%= @user.name %>
+  </p>
+
+  <p>
+    <strong>Username:</strong>
+    <%= @user.username %>
+  </p>
+</div>
+
+<.link navigate={~p"/users"}>
+  Voltar para lista de usuários
+</.link>
+</Layouts.app>
