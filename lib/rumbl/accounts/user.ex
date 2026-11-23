@@ -1,4 +1,5 @@
 defmodule Rumbl.Accounts.User do
+  alias Hex.API.User
   use Ecto.Schema
   import Ecto.Changeset
 
@@ -7,5 +8,12 @@ defmodule Rumbl.Accounts.User do
     field :username, :string
 
     timestamps()
+  end
+
+  def changeset(user, attrs) do
+    user
+    |> cast(attrs, [:name, :username])
+    |> validate_required([:name, :username])
+    |> validate_length(:username, min: 1, max: 20)
   end
 end
