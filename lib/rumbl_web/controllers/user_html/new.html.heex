@@ -2,27 +2,12 @@
 
 <.form for={@changeset} :let={f} action={~p"/users"}>
 
-  <div>
-    <label for="name">Nome</label>
-    <.input
-      field={f[:name]}
-      type="text"
-      placeholder="Digite seu nome"
-    />
-  </div>
+<div> <label for="name">Nome</label> <.input field={f[:name]} type="text" placeholder="Digite seu nome" /> </div>
 
-  <div>
-    <label for="username">Username</label>
-    <.input
-      field={f[:username]}
-      type="text"
-      placeholder="Digite seu username"
-      maxlength="20"
-    />
-  </div>
+<div> <label for="username">Username</label> <.input field={f[:username]} type="text" placeholder="Digite seu username" maxlength="20" /> </div>
 
-  <.button type="submit">
-    Cadastrar
-  </.button>
+<div> <label for="password">Senha</label> <.input field={f[:password]} type="password" placeholder="Digite sua senha" /> </div>
+
+<.button type="submit"> Cadastrar </.button>
 
 </.form>

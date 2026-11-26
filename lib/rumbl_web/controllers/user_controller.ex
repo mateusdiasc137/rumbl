@@ -15,12 +15,12 @@ defmodule RumblWeb.UserController do
   end
 
   def new(conn, _params) do
-    changeset = Accounts.change_user(%User{})
+    changeset = Accounts.change_registration(%User{})
     render(conn, :new, changeset: changeset)
   end
 
   def create(conn, %{"user" => user_params}) do
-    case Accounts.create_user(user_params) do
+    case Accounts.register_user(user_params) do
       {:ok, user} ->
         conn
         |> put_flash(:info, "User #{user.name} created!")
@@ -28,6 +28,17 @@ defmodule RumblWeb.UserController do
 
       {:error, changeset} ->
         render(conn, :new, changeset: changeset)
+    end
+  end
+
+  def authenticate(conn, _opts) do
+    if conn.assigns.current_user do
+      conn
+    else
+      conn
+      |> Phoenix.Controller.put_flash(:error, "Você precisa estar logado.")
+      |> Phoenix.Controller.redirect(to: ~p"/login")
+      |> halt()
     end
   end
 end
