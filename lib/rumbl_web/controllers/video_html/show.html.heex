@@ -1,0 +1,31 @@
+<.shell flash={@flash}>
+  <.link navigate={~p"/videos"} class="rumbl-back">&larr; Todos os vídeos</.link>
+
+  <h1>Vídeo <%= @video.id %></h1>
+
+  <div class="rumbl-details">
+    <p><strong>ID:</strong> <%= @video.id %></p>
+    <p><strong>Título:</strong> <%= @video.title %></p>
+    <p>
+      <strong>URL:</strong>
+      <a href={@video.url} target="_blank" rel="noopener noreferrer" class="rumbl-link">
+        [link para vídeo]
+      </a>
+    </p>
+  </div>
+
+  <div class="rumbl-player">
+    <%= if embed_url = youtube_embed_url(@video.url) do %>
+      <iframe
+        src={embed_url}
+        title={@video.title}
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      >
+      </iframe>
+    <% else %>
+      <p>Este link não é um vídeo do YouTube.</p>
+    <% end %>
+  </div>
+</.shell>

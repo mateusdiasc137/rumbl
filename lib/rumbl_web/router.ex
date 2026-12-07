@@ -23,6 +23,9 @@ defmodule RumblWeb.Router do
     # get "/users", UserController, :index
     # get "/users/:id", UserController, :show
     resources "/users", UserController, only: [:index, :show, :new, :create]
+
+    get "/videos", VideoController, :index
+    get "/videos/:id", VideoController, :show
   end
 
   # Other scopes may use custom stacks.

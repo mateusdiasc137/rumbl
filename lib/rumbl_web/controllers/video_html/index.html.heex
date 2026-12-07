@@ -1,0 +1,31 @@
+<.shell flash={@flash}>
+  <h1>Todos os Vídeos</h1>
+
+  <table class="rumbl-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Título</th>
+        <th>URL</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <%= for video <- @videos do %>
+        <tr>
+          <td><%= video.id %></td>
+          <td><%= video.title %></td>
+          <td>
+            <a href={video.url} target="_blank" rel="noopener noreferrer" class="rumbl-link">
+              [link para vídeo]
+            </a>
+          </td>
+          <td>
+            <.link navigate={~p"/videos/#{video.id}"} class="rumbl-link">Ver</.link>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</.shell>
