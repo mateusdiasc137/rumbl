@@ -1,25 +1,13 @@
-<Layouts.app flash={@flash}>
+<Layouts.rumbl flash={@flash} current_user={@current_user} active={:users}>
+  <.link navigate={~p"/users"} class="rumbl-back">&larr; Voltar para lista de usuários</.link>
 
-<h1>Detalhes do usuário</h1>
+  <h1>Detalhes do usuário</h1>
 
-<div>
-  <p>
-    <strong>ID:</strong>
-    <%= @user.id %>
-  </p>
+  <div class="rumbl-details">
+    <p><strong>ID:</strong> {@user.id}</p>
+    <p><strong>Nome:</strong> {@user.name}</p>
+    <p><strong>Username:</strong> {@user.username}</p>
+  </div>
 
-  <p>
-    <strong>Nome:</strong>
-    <%= @user.name %>
-  </p>
-
-  <p>
-    <strong>Username:</strong>
-    <%= @user.username %>
-  </p>
-</div>
-
-<.link navigate={~p"/users"}>
-  Voltar para lista de usuários
-</.link>
-</Layouts.app>
+  <.link navigate={~p"/users/#{@user}/edit"} class="rumbl-link">Editar</.link>
+</Layouts.rumbl>

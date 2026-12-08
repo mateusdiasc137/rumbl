@@ -1,0 +1,12 @@
+<Layouts.rumbl flash={@flash} current_user={@current_user} active={:users}>
+  <.link navigate={~p"/users"} class="rumbl-back">&larr; Voltar para lista de usuários</.link>
+
+  <h1>Editar usuário</h1>
+
+  <.form for={@form} id="user-form" action={~p"/users/#{@user}"} method="put" class="rumbl-form">
+    <.input field={@form[:name]} type="text" label="Nome" />
+    <.input field={@form[:username]} type="text" label="Username" maxlength="20" />
+
+    <button type="submit">Salvar</button>
+  </.form>
+</Layouts.rumbl>

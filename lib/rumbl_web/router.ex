@@ -1,5 +1,4 @@
 defmodule RumblWeb.Router do
-
   use RumblWeb, :router
 
   pipeline :browser do
@@ -23,6 +22,11 @@ defmodule RumblWeb.Router do
     # get "/users", UserController, :index
     # get "/users/:id", UserController, :show
     resources "/users", UserController, only: [:index, :show, :new, :create]
+    get "/users/:id/edit", UserController, :edit
+    put "/users/:id", UserController, :update
+    delete "/users/:id", UserController, :delete
+
+    resources "/sessions", SessionController, only: [:new, :create, :delete]
 
     get "/videos", VideoController, :index
     get "/videos/:id", VideoController, :show

@@ -16,6 +16,8 @@ defmodule Rumbl.Accounts.User do
     |> cast(params, [:name, :username])
     |> validate_required([:name, :username])
     |> validate_length(:username, min: 1, max: 20)
+    |> validate_format(:username, ~r/^[a-zA-Z0-9_]+$/)
+    |> unique_constraint(:username)
   end
 
   def registration_changet(user, params) do
@@ -36,5 +38,4 @@ defmodule Rumbl.Accounts.User do
         changeset
     end
   end
-
 end

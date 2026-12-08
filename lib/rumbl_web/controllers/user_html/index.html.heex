@@ -1,27 +1,36 @@
-<h1>Lista de usuários</h1>
+<Layouts.rumbl flash={@flash} current_user={@current_user} active={:users}>
+  <h1>Lista de usuários</h1>
 
-<table>
-  <thead>
-    <tr>
-      <th>ID</th>
-      <th>Nome</th>
-      <th>Username</th>
-      <th>Ações</th>
-    </tr>
-  </thead>
-
-  <tbody>
-    <%= for user <- @users do %>
+  <table class="rumbl-table" id="users">
+    <thead>
       <tr>
-        <td><%= user.id %></td>
-        <td><%= user.name %></td>
-        <td><%= user.username %></td>
-        <td>
-          <.link navigate={~p"/users/#{user.id}"}>
-            Ver detalhes
-          </.link>
-        </td>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Username</th>
+        <th>Ações</th>
       </tr>
-    <% end %>
-  </tbody>
-</table>
+    </thead>
+
+    <tbody>
+      <%= for user <- @users do %>
+        <tr id={"user-#{user.id}"}>
+          <td>{user.id}</td>
+          <td>{user.name}</td>
+          <td>{user.username}</td>
+          <td class="rumbl-actions">
+            <.link navigate={~p"/users/#{user}"} class="rumbl-link">Ver</.link>
+            <.link navigate={~p"/users/#{user}/edit"} class="rumbl-link">Editar</.link>
+            <.link
+              href={~p"/users/#{user}"}
+              method="delete"
+              data-confirm="Tem certeza que deseja excluir este usuário?"
+              class="rumbl-link danger"
+            >
+              Excluir
+            </.link>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</Layouts.rumbl>

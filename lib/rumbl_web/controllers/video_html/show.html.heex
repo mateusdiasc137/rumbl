@@ -1,11 +1,11 @@
-<.shell flash={@flash}>
+<Layouts.rumbl flash={@flash} current_user={@current_user} active={:videos}>
   <.link navigate={~p"/videos"} class="rumbl-back">&larr; Todos os vídeos</.link>
 
-  <h1>Vídeo <%= @video.id %></h1>
+  <h1>Vídeo {@video.id}</h1>
 
   <div class="rumbl-details">
-    <p><strong>ID:</strong> <%= @video.id %></p>
-    <p><strong>Título:</strong> <%= @video.title %></p>
+    <p><strong>ID:</strong> {@video.id}</p>
+    <p><strong>Título:</strong> {@video.title}</p>
     <p>
       <strong>URL:</strong>
       <a href={@video.url} target="_blank" rel="noopener noreferrer" class="rumbl-link">
@@ -22,10 +22,9 @@
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         referrerpolicy="strict-origin-when-cross-origin"
         allowfullscreen
-      >
-      </iframe>
+      ></iframe>
     <% else %>
       <p>Este link não é um vídeo do YouTube.</p>
     <% end %>
   </div>
-</.shell>
+</Layouts.rumbl>

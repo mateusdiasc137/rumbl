@@ -1,13 +1,17 @@
-<h1>Cadastrar usuário</h1>
+<Layouts.rumbl flash={@flash} current_user={@current_user} active={:users}>
+  <h1>Cadastrar usuário</h1>
 
-<.form for={@changeset} :let={f} action={~p"/users"}>
+  <.form for={@form} id="user-form" action={~p"/users"} class="rumbl-form">
+    <.input field={@form[:name]} type="text" label="Nome" placeholder="Digite seu nome" />
+    <.input
+      field={@form[:username]}
+      type="text"
+      label="Username"
+      placeholder="Digite seu username"
+      maxlength="20"
+    />
+    <.input field={@form[:password]} type="password" label="Senha" placeholder="Digite sua senha" />
 
-<div> <label for="name">Nome</label> <.input field={f[:name]} type="text" placeholder="Digite seu nome" /> </div>
-
-<div> <label for="username">Username</label> <.input field={f[:username]} type="text" placeholder="Digite seu username" maxlength="20" /> </div>
-
-<div> <label for="password">Senha</label> <.input field={f[:password]} type="password" placeholder="Digite sua senha" /> </div>
-
-<.button type="submit"> Cadastrar </.button>
-
-</.form>
+    <button type="submit">Cadastrar</button>
+  </.form>
+</Layouts.rumbl>

@@ -1,4 +1,4 @@
-<.shell flash={@flash}>
+<Layouts.rumbl flash={@flash} current_user={@current_user} active={:videos}>
   <h1>Todos os Vídeos</h1>
 
   <table class="rumbl-table">
@@ -14,8 +14,8 @@
     <tbody>
       <%= for video <- @videos do %>
         <tr>
-          <td><%= video.id %></td>
-          <td><%= video.title %></td>
+          <td>{video.id}</td>
+          <td>{video.title}</td>
           <td>
             <a href={video.url} target="_blank" rel="noopener noreferrer" class="rumbl-link">
               [link para vídeo]
@@ -28,4 +28,4 @@
       <% end %>
     </tbody>
   </table>
-</.shell>
+</Layouts.rumbl>
